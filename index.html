@@ -1433,6 +1433,147 @@
             .footer-nav button,
             .footer-top-button { transition: none; }
         }
+        #print-project-details { display: none; }
+        @media print {
+            @page { size: landscape; margin: 10mm; }
+            *,
+            html,
+            body,
+            *::before,
+            *::after {
+                print-color-adjust: exact !important;
+                -webkit-print-color-adjust: exact !important;
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+            }
+            html,
+            body {
+                min-height: 0 !important;
+                background: #0a0a0c !important;
+                color: #f1f5f9 !important;
+            }
+            body { display: block !important; }
+            .site-background {
+                animation: none !important;
+                transform: none !important;
+                will-change: auto !important;
+            }
+            .ambient-glow { animation: none !important; }
+            #embers-canvas,
+            #starfall-overlay,
+            #page-progress-bar,
+            #project-modal,
+            #evidence-lightbox,
+            #edit-toolbar,
+            #toast {
+                display: none !important;
+            }
+            body > header {
+                position: static !important;
+                top: auto !important;
+            }
+            main {
+                width: 100% !important;
+                max-width: none !important;
+                padding: 0 !important;
+            }
+            .tab-panel,
+            .tab-panel.active,
+            .tab-panel.active.slide-from-left {
+                display: block !important;
+                opacity: 1 !important;
+                visibility: visible !important;
+                position: static !important;
+                transform: none !important;
+                animation: none !important;
+            }
+            .reveal-item,
+            .reveal-item.is-visible {
+                opacity: 1 !important;
+                visibility: visible !important;
+                position: static !important;
+                transform: none !important;
+                animation: none !important;
+            }
+            #tab-projects {
+                page-break-before: always;
+                break-before: page;
+            }
+            #tab-summary {
+                page-break-before: always;
+                break-before: page;
+            }
+            #projects-grid {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                align-items: start !important;
+            }
+            #projects-grid .project-card {
+                display: flex !important;
+                overflow: visible !important;
+                break-inside: auto;
+                page-break-inside: auto;
+            }
+            #projects-grid .project-card .open-modal-btn { display: none !important; }
+            #projects-grid .project-inline-details[hidden] {
+                display: block !important;
+                max-height: none !important;
+                overflow: visible !important;
+                opacity: 1 !important;
+                visibility: visible !important;
+            }
+            #print-project-details {
+                display: block !important;
+                width: 100% !important;
+            }
+            .print-project-modal {
+                margin-top: 10mm;
+                break-before: page;
+                page-break-before: always;
+            }
+            .print-project-modal > .bento-card {
+                display: block !important;
+                width: 100% !important;
+                max-width: none !important;
+                max-height: none !important;
+                overflow: visible !important;
+            }
+            .print-project-modal #modal-header .card-dots,
+            .print-project-modal button,
+            .print-project-modal #evidence-controls,
+            .print-project-modal #evidence-progress-track,
+            .print-project-modal .modal-sticky-footer,
+            .print-project-modal #modal-pdf-preview-toggle {
+                display: none !important;
+            }
+            .print-project-modal #project-modal-content {
+                display: block !important;
+                min-height: 0 !important;
+                max-height: none !important;
+                overflow: visible !important;
+                padding: 8mm 0 !important;
+            }
+            .print-project-modal #evidence-slider {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                overflow: visible !important;
+                scroll-snap-type: none !important;
+            }
+            .print-project-modal .evidence-slide {
+                width: auto !important;
+                max-width: 100% !important;
+                overflow: visible !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .print-project-modal .modal-scroll,
+            .print-project-modal .modal-scroll * {
+                max-height: none !important;
+                overflow: visible !important;
+                opacity: 1 !important;
+            }
+            .print-project-modal .pdf-preview-frame { display: none !important; }
+        }
     </style>
 </head>
 <body class="mesh-bg min-h-screen text-slate-900 dark:text-slate-100 antialiased selection:bg-blue-600 selection:text-white flex flex-col">
@@ -1738,7 +1879,7 @@
             <div class="bento-card rounded-2xl p-4 sm:px-6 flex items-center justify-between gap-4">
                 <div class="section-step-label text-xs text-slate-500 dark:text-slate-400 font-mono">01 / 03 • Giới thiệu</div>
                 <button data-goto="projects" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors shadow-sm">
-                    <span>Tiếp theo: Dự án (6 bài tập)</span>
+                    <span>Tiếp theo: Dự án</span>
                     <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </button>
             </div>
@@ -1784,6 +1925,7 @@
                     <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </button>
             </div>
+            <div id="print-project-details" aria-hidden="true"></div>
         </section>
 
         <!-- ==================== MỤC 3: TỔNG KẾT ==================== -->
@@ -1792,7 +1934,7 @@
                 <div class="card-dots absolute inset-y-0 right-0 w-1/3 opacity-20 pointer-events-none"></div>
                 <div class="summary-banner-copy space-y-2">
                     <span class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-sky-300 uppercase tracking-wider">
-                        <i data-lucide="bookmark-check" class="w-3.5 h-3.5"></i> Trang Tổng kết
+                        <i data-lucide="bookmark-check" class="w-3.5 h-3.5"></i> Tổng kết
                     </span>
                     <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">Nhìn lại hành trình xây dựng <span id="summary-title-portfolio">Portfolio</span></h2>
                     <p id="summary-intro" class="text-sm sm:text-base text-slate-200/90 leading-relaxed pt-1"></p>
@@ -3451,9 +3593,9 @@
                 : isBai6 ? 'QUY TRÌNH 4 BƯỚC SỬ DỤNG AI AN TOÀN'
                 : 'TÓM TẮT QUÁ TRÌNH THỰC HIỆN';
             document.getElementById('evidence-heading').textContent = isBai3
-                ? '02 / SẢN PHẨM & MINH CHỨNG (6 ẢNH)'
+                ? '02 / SẢN PHẨM & MINH CHỨNG'
                 : isBai4 ? '02 / SẢN PHẨM & MINH CHỨNG'
-                : isBai5 ? '02 / SẢN PHẨM & MINH CHỨNG (6 ẢNH)'
+                : isBai5 ? '02 / SẢN PHẨM & MINH CHỨNG'
                 : isBai6 ? '02 / SẢN PHẨM & MINH CHỨNG'
                 : '02 / SẢN PHẨM & MINH CHỨNG';
             evidenceSlider.classList.toggle('bai2-evidence-grid', isBai2);
@@ -3524,6 +3666,45 @@
             modal.classList.remove('flex');
             document.body.style.overflow = '';
         }
+
+        const printProjectDetails = document.getElementById('print-project-details');
+        window.addEventListener('beforeprint', () => {
+            printProjectDetails.replaceChildren();
+            const restoreState = {
+                modalWasOpen: !modal.classList.contains('hidden'),
+                projectIndex: currentProjectIdx,
+                evidenceIndex: currentEvidenceIdx,
+                evidenceScrollLeft: evidenceSlider.scrollLeft,
+                pdfPreviewWasOpen: !pdfPreviewPanel.hidden,
+                lightboxWasOpen: !evidenceLightbox.classList.contains('hidden'),
+                lightboxIndex: lightboxEvidenceIdx,
+                bodyOverflow: document.body.style.overflow
+            };
+
+            try {
+                portfolioData.projects.forEach((project, index) => {
+                    openModal(index);
+                    const printProject = document.createElement('section');
+                    printProject.className = 'print-project-modal';
+                    printProject.setAttribute('aria-label', `Chi tiết ${project.title}`);
+                    printProject.appendChild(modal.firstElementChild.cloneNode(true));
+                    printProjectDetails.appendChild(printProject);
+                });
+            } finally {
+                if (restoreState.modalWasOpen) {
+                    openModal(restoreState.projectIndex);
+                    evidenceSlider.scrollLeft = restoreState.evidenceScrollLeft;
+                    currentEvidenceIdx = restoreState.evidenceIndex;
+                    updateEvidencePosition();
+                    if (restoreState.pdfPreviewWasOpen) pdfPreviewToggle.click();
+                    if (restoreState.lightboxWasOpen) showLightboxEvidence(restoreState.lightboxIndex);
+                } else {
+                    closeModal();
+                }
+                document.body.style.overflow = restoreState.bodyOverflow;
+            }
+        });
+        window.addEventListener('afterprint', () => printProjectDetails.replaceChildren());
 
         document.getElementById('close-modal-btn').addEventListener('click', closeModal);
         modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
